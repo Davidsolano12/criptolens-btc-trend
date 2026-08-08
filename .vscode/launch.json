@@ -1,0 +1,71 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Ingesta: precios (yahoo)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.ingest.yahoo",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "justMyCode": true
+    },
+    {
+      "name": "2. Ingesta: Fear & Greed",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.ingest.sentiment",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "3. Construir features",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.features.build",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "4. EDA",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.eda",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "5. Clustering K-Means",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.models.segmentation",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "6. Entrenar clasificador BTC",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.models.train",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "7. Sistema de reglas",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "criptolens.models.rules",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+    },
+    {
+      "name": "Archivo actual",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

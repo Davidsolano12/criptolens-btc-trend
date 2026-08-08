@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": { "PYTHONPATH": "${workspaceFolder}/src" }
+  },
+  "tasks": [
+    {
+      "label": "Pipeline completo",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "1. Descargar precios",
+        "2. Descargar sentimiento",
+        "3. Construir features",
+        "4. EDA",
+        "5. Clustering",
+        "6. Entrenar modelos BTC",
+        "7. Sistema de reglas"
+      ],
+      "problemMatcher": []
+    },
+    { "label": "1. Descargar precios", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.ingest.yahoo", "problemMatcher": [] },
+    { "label": "2. Descargar sentimiento", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.ingest.sentiment", "problemMatcher": [] },
+    { "label": "3. Construir features", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.features.build", "problemMatcher": [] },
+    { "label": "4. EDA", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.eda", "problemMatcher": [] },
+    { "label": "5. Clustering", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.models.segmentation", "problemMatcher": [] },
+    { "label": "6. Entrenar modelos BTC", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.models.train", "problemMatcher": [] },
+    { "label": "7. Sistema de reglas", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m criptolens.models.rules", "problemMatcher": [] }
+  ]
+}
